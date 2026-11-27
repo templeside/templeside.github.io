@@ -87,20 +87,13 @@
                         measurable automation, and clear operational handoffs.
                     </p>
                     <p>
-                        Since May 2026, I have worked on the <strong>VDI team</strong> at <strong>SK AX USA</strong>, helping operate
-                        <strong>2,000+ virtual desktops</strong> across three EV battery manufacturing sites and serving as a lead engineer supporting the
-                        project manager on a new <strong>100-desktop VDI environment</strong> for a regulated financial institution.
+                        I help operate roughly 2,000 Citrix virtual desktops across three manufacturing sites. On a separate build designed for 100 user virtual machines, I worked with the project manager and vendor engineers to coordinate infrastructure testing.
                     </p>
                     <p>
-                        Before that, as an <strong>Infrastructure Network Engineer</strong>, I helped launch an isolated production-alert network for an EV battery plant
-                        and built a Python SSH tool that cut a ~3-hour audit of ~460 switches to ~20 minutes, later upgraded into a monitoring system.
-                        My goal is to design infrastructure and build the software that runs it, moving toward AI infrastructure and ML platform engineering.
+                        At one manufacturing site, I wrote a read-only Python tool that cut a switch check from about three hours to twenty minutes. On a separate factory project, I helped build the network that carries production alerts.
                     </p>
                     <p>
-                        Prior software engineering experience at <strong>Cogent Infotech</strong> (Spring, microservices, CI/CD)
-                        and <strong>3D Access Industries</strong> (React, NestJS, ERP systems).
-                        I am building toward AI infrastructure and ML platform engineering by combining this production foundation with hands-on,
-                        multi-node GPU serving experiments. Those experiments are presented as personal engineering work rather than production employment experience.
+                        My software background includes ERP development at 3D Access Industries and a software engineering practicum at Cogent Infotech. At home I study how a four-node inference service behaves as more people use it. I want to build tools that help AI platform engineers trace a slow reply.
                     </p>
                     
                     <div class="skills-grid">
@@ -202,11 +195,11 @@
                         </div>
                         <span class="duration">May 2026 - Present</span>
                         <ul class="responsibilities">
-                            <li>Help operate <strong>2,000+ Citrix virtual desktops</strong> across three EV battery manufacturing sites as part of the VDI team</li>
-                            <li>Lead engineer supporting the PM on a new <strong>100-desktop VDI build</strong> for a regulated financial institution (contract signed May 2026): review the design with vendor engineers and draw and revise the architecture diagrams (network segmentation, firewall rules, remote-access path)</li>
-                            <li>Documented secure Horizon access flow: <strong>Firewall/DMZ → VPX L4 → UAG → Horizon Connection Server → VDI VM → ESXi/vSphere</strong>; wrote integration-test plans and installation runbooks; installed racks and cabling on site</li>
-                            <li>Diagnosed an external-only access failure layer by layer to a <strong>web-firewall rule</strong> blocking legitimate traffic and turned it into a layered troubleshooting checklist for the team</li>
-                            <li>Built internal tools with AI coding agents where none existed: a <strong>VDI incident-ticketing site</strong> and an <strong>electronic approval workflow</strong> (both launching December 2026)</li>
+                            <li>Help operate roughly <strong>2,000 Citrix virtual desktops</strong> across three manufacturing sites as part of the VDI team.</li>
+                            <li>Supported the project manager on a VDI build designed for <strong>100 user virtual machines</strong>. Reviewed the design with vendor engineers and revised remote-access diagrams.</li>
+                            <li>Coordinated infrastructure checks across network, server, and storage teams and helped prepare integration tests and runbooks.</li>
+                            <li>Wrote a troubleshooting guide for external sign-in failures and built a local monitoring tool that distinguishes network reachability from evidence that the desktop service is available.</li>
+                            <li>Used AI-assisted development to build internal tools for incident reporting and approval workflows.</li>
                             <li>Defined staged Windows 11 VDI transition gates covering image readiness, compatibility and capacity testing, UAT, phased rollout, rollback, and shared-desktop security review</li>
                         </ul>
                     </div>
@@ -225,8 +218,7 @@
                             <li>Supported infrastructure operations for an EV battery campus with <strong>~460 Layer 2 switches and 250 access points</strong></li>
                             <li>Worked across <strong>L2/L3/L4 operations</strong>, including switch configuration, packet analysis, and firewall policy review</li>
                             <li>Built shared Excel-based project tracker with PARA-style documentation, consolidating infrastructure status across teams</li>
-                            <li>Engineered a multithreaded Python SSH audit tool for <strong>~460 switches</strong>, reducing manual verification from <strong>~3 hours to ~20 minutes</strong>, with access that cannot change device settings, no added device load, and dashboard and email alerts for unresponsive devices</li>
-                            <li>Later upgraded the tool into a <strong>monitoring system</strong> now installed in the company environment (~50 servers, switches, and VMware hosts)</li>
+                            <li>Wrote a Python tool that checked <strong>roughly 460 switches</strong> through concurrent, read-only SSH sessions, reducing a connectivity audit from <strong>about three hours to twenty minutes</strong>.</li>
                             <li>Supported documentation accuracy, connectivity validation, and switch/port mapping across a large industrial site environment</li>
                         </ul>
                     </div>
@@ -243,7 +235,7 @@
                         <span class="duration">Nov 2024 - Oct 2025</span>
                         <ul class="responsibilities">
                             <li>Helped build and launch an <strong>isolated real-time production-alert (Andon) network</strong>: redundant core switches and firewalls, <strong>22 access switches, 54 access points, and 100+ shop-floor PCs and displays</strong></li>
-                            <li>Ran failover tests before handover (uplink pulls, core reboots) to confirm alerts kept flowing; helped write the completion report and operating plan</li>
+                            <li>Helped prepare handover documentation and an operating plan covering uplink and backbone-switch failover checks.</li>
                             <li>Configured Cisco servers with RBAC, AAA, and SSH hardening for production readiness</li>
                             <li>Performed server build/patch on RHEL and Windows Server, supported VMware vSphere provisioning</li>
                         </ul>
@@ -297,8 +289,7 @@
                         </div>
                         <span class="duration">Dec 2020 - Apr 2021</span>
                         <ul class="responsibilities">
-                            <li>Developed a pupil-movement tracking program for early dementia screening with head-mounted eye-tracking glasses</li>
-                            <li>Built the test screen whose moving targets a person's eyes followed, using <strong>OpenCV and Python</strong> with an open-source eye-tracking platform</li>
+                            <li>Built a Python prototype that displayed moving targets for an eye-tracking exercise at a startup exploring early dementia screening.</li>
                             <li>Analyzed research papers around disease prediction and adapted to practical company context</li>
                                                     </ul>
                     </div>
@@ -314,10 +305,9 @@
                         </div>
                         <span class="duration">Mar 2020 - Aug 2020</span>
                         <ul class="responsibilities">
-                            <li>Automated analysis of cell migration video data using <strong>Java</strong></li>
-                            <li>Cut manual analysis time per video by replacing hand parsing with an automated tool</li>
+                            <li>Extended an existing <strong>Java/ImageJ</strong> tool for researchers tracking cell migration in video.</li>
+                            <li>Automated a manual data-parsing step and tested the change with the researchers who used the tool.</li>
                             <li>Worked with non-developer stakeholders to clarify requirements and deliver usable result</li>
-                            <li>Performed testing/debugging and delivered error-free end product with positive feedback</li>
                         </ul>
                     </div>
                 </div>
@@ -339,9 +329,7 @@
                     </div>
                     <h3 class="project-title">Factory Andon Network Infrastructure</h3>
                     <p class="project-description">
-                        Isolated real-time production-alert network for an EV battery plant: redundant core switches and firewalls,
-                        22 access switches, 54 Cisco access points, and 100+ shop-floor PCs and displays on dedicated VLANs,
-                        validated with failover tests before handover.
+                        I helped build an isolated network for factory production alerts. The design linked shop-floor PCs and displays through access switches and a redundant backbone. I helped document the network and the checks the operations team would use during handover.
                     </p>
                     <div class="project-tech">
                         <span>Cisco</span>
@@ -357,7 +345,7 @@
                     </div>
                     <h3 class="project-title">Enterprise VDI / Secure Access Build Planning</h3>
                     <p class="project-description">
-                        A new 100-desktop Horizon-based VDI environment for a regulated financial institution. As lead engineer supporting the PM, I review the design with vendor engineers and draw and revise the architecture diagrams across servers, storage, switching, firewall/DMZ, VPX L4 load balancing, UAG, vCenter/ESXi, identity, backup, and operations handoff.
+                        I supported a virtual desktop build designed for 100 user VMs and coordinated infrastructure testing across network, server, and storage teams.
                     </p>
                     <div class="project-tech">
                         <span>Omnissa Horizon</span>
@@ -373,7 +361,7 @@
                     </div>
                     <h3 class="project-title">VDI Operations Workbench</h3>
                     <p class="project-description">
-                        Built and packaged a private, local-first Windows operations workbench that turns VDI inventory, immutable observations and evidence, issue impact, and audit history into one operator workflow. The pilot has advanced through six published releases (v0.5.0–v0.5.6) adding automatic read-only HPE iLO health collection through Redfish with runtime-only Windows credential resolution, secure iLO onboarding with TLS certificate trust inspection, an L1–L7 layered operations board, and deterministic observation evaluation with immutable evidence bindings, alongside reviewed Excel inventory registration, topology editing, redacted exports, ICMP collection, and bounded synthetic telemetry paths for Citrix, NetScaler, WinRM, vSphere, and Cisco Nexus systems. Every release passes pinned native Windows acceptance and fresh-download checksum verification; production-device compatibility remains explicitly unclaimed.
+                        I built and use a local monitoring workbench for virtual desktops. It brings inventory, connectivity checks, and service observations into one view. A machine may answer a ping while its desktop service is unavailable. If the tool has no service observation, it displays the service status as unknown.
                     </p>
                     <div class="project-tech">
                         <span>Python</span>
@@ -389,7 +377,7 @@
                     </div>
                     <h3 class="project-title">Infrastructure Automation & Audit Tooling</h3>
                     <p class="project-description">
-                        Engineered multithreaded Python SSH automation for connectivity audits across ~460 switches, reducing manual verification from ~3 hours to ~20 minutes, with read-only-style access, no added device load, and dashboard/email alerts. Later upgraded into a monitoring system now installed in the company environment, watching ~50 servers, switches, and VMware hosts.
+                        I wrote a Python tool that checks roughly 460 switches through concurrent, read-only SSH sessions. An audit that took about three hours now takes about twenty minutes. The report identifies switches that did not respond so an engineer can check the device or its network path.
                     </p>
                     <div class="project-tech">
                         <span>Python</span>
@@ -399,13 +387,18 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+
+            </div>
+
+            <h3 class="projects-subtitle">Personal & Academic Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card" id="inference-benchmark">
                     <div class="project-header">
                         <i class="fas fa-microchip project-icon"></i>
                     </div>
                     <h3 class="project-title">Experimental GPU-Accelerated LLM Serving</h3>
                     <p class="project-description">
-                        Operate a four-node NVIDIA DGX Spark personal lab serving DeepSeek-V4.1-Flash with SGLang and Tensor Parallelism (TP=4) over RDMA/RoCE. Recovered distributed inference after relocation by reconciling fabric routing and worker ranks, persisting network profiles, and verifying NCCL initialization and API responses. Earlier vLLM TP=2 experiments covered FP4/FP8 quantization and throughput/latency across contexts up to 128K tokens. In a preliminary A/B/A comparison, a prefill parallelism option raised 16K-token throughput from ~4,200 to ~5,100 tokens/s, overlapped at 4K, and ran out of GPU memory on cold 64K prompts, so I reverted it; per-request speed fell from ~140 to ~50 tokens/s as concurrency rose from 1 to 12. Small samples and synthetic input — personal lab work, not company production.
+                        I tested DeepSeek-V4.1-Flash with SGLang on four RDMA-connected GB10 nodes at home. With twelve concurrent requests, the server delivered more tokens overall, but a user waited 3.72 seconds for the first token, up from 0.58 seconds with one request. <a href="https://github.com/templeside/templeside.github.io#four-node-inference-benchmark">Benchmark conditions and results</a>.
                     </p>
                     <div class="project-tech">
                         <span>SGLang</span>
@@ -415,10 +408,7 @@
                         <span>DGX Spark</span>
                     </div>
                 </div>
-            </div>
 
-            <h3 class="projects-subtitle">Personal & Academic Projects</h3>
-            <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-header">
                         <i class="fas fa-book-bible project-icon"></i>

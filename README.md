@@ -10,6 +10,8 @@ I build tools for engineers who operate networks, virtual desktops, and AI servi
 
 How does adding users change the time each person waits? I ran DeepSeek-V4.1-Flash with SGLang tensor parallelism on four RDMA-connected GB10 nodes in my personal lab. Each synthetic request had roughly 2,000 input tokens and generated 192 output tokens. I ran each concurrency setting three times.
 
+![Median combined output rises while median per-request decode slows across eight concurrency settings.](benchmarks/four-node-inference.png)
+
 | Measurement | One request | Twelve concurrent requests |
 |---|---:|---:|
 | Time to first token | 0.584 s | 3.723 s |
@@ -19,6 +21,8 @@ How does adding users change the time each person waits? I ran DeepSeek-V4.1-Fla
 For the first two rows, I averaged requests within each run and took the median across three runs. For aggregate throughput, I divided all output tokens by the full elapsed benchmark interval for each run and took the median. The server delivered roughly four times as many tokens per second overall while each user waited longer and received text more slowly. The client timings leave open how much of the delay came from queueing, GPU execution, or transfers between nodes.
 
 [Download the 24 benchmark runs](benchmarks/four-node-inference.csv) to compare all eight concurrency settings. Each row reports one run. To reproduce a table entry, filter by concurrency and take the median of that column’s three values.
+
+To redraw the figure, run [the plotting script](benchmarks/plot_inference.py) with Python and Matplotlib 3.10.7 from a checkout of this repository.
 
 ## Run the website locally
 

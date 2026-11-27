@@ -400,6 +400,9 @@
                     <p class="project-description">
                         I tested DeepSeek-V4.1-Flash with SGLang on four RDMA-connected GB10 nodes at home. With twelve concurrent requests, the server delivered more tokens overall, but a user waited 3.72 seconds for the first token, up from 0.58 seconds with one request. <a href="https://github.com/templeside/templeside.github.io#four-node-inference-benchmark">Benchmark conditions and results</a>.
                     </p>
+                    <a href="benchmarks/four-node-inference.png" aria-label="Open the four-node inference chart at full size">
+                        <img src="benchmarks/four-node-inference.png" width="1178" height="883" loading="lazy" style="width:100%;height:auto" alt="As concurrency rises from one to twelve, combined throughput grows from 60 to 244 tokens per second and per-request decode slows from 141 to 49.">
+                    </a>
                     <div class="project-tech">
                         <span>SGLang</span>
                         <span>vLLM</span>

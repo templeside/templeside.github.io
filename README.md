@@ -18,6 +18,8 @@ How does adding users change the time each person waits? I ran DeepSeek-V4.1-Fla
 
 For the first two rows, I averaged requests within each run and took the median across three runs. For aggregate throughput, I divided all output tokens by the full elapsed benchmark interval for each run and took the median. The server delivered roughly four times as many tokens per second overall while each user waited longer and received text more slowly. The client timings leave open how much of the delay came from queueing, GPU execution, or transfers between nodes.
 
+[Download the 24 benchmark runs](benchmarks/four-node-inference.csv) to compare all eight concurrency settings. Each row reports one run. To reproduce a table entry, filter by concurrency and take the median of that column’s three values.
+
 ## Run the website locally
 
 From this repository, run `python3 -m http.server 8000` and open `http://localhost:8000`. GitHub Pages publishes the static HTML, CSS, and JavaScript from the root of `master`.

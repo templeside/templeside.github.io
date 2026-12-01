@@ -3,7 +3,7 @@
 I build tools for engineers who operate networks, virtual desktops, and AI services. My [portfolio](https://templeside.github.io/) includes my industry projects, independent experiments, and earlier software work at UW–Madison.
 
 - **Network automation.** I built a read-only Python SSH tool to check roughly 460 switches at one manufacturing site. It cut a three-hour connectivity audit to about twenty minutes.
-- **Virtual desktops.** I help operate roughly 2,000 Citrix desktops as part of a team. On a separate build designed for 100 user VMs, I worked with vendor engineers to design the remote-access path and coordinated testing across teams. The monitoring workbench I use locally distinguishes a successful connectivity check from a verified desktop service.
+- **Virtual desktops.** I operate roughly 2,000 Citrix desktops as part of the VDI team. For a bank's new 100-desktop environment, I co-designed the remote-access architecture with the project manager and vendor engineers and coordinated testing across teams; for the same bank's private cloud proposal, I recommended a three-server cluster that tolerates one host failure. The monitoring workbench I use locally distinguishes a successful connectivity check from a verified desktop service.
 - **Research software.** I extended a Java/ImageJ tool to automate a manual data-parsing step for researchers tracking cell migration.
 
 ## Four-node inference benchmark

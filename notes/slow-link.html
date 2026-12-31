@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every link was up, and the model was still slow | Chanwoong Jhon</title>
+    <meta name="description" content="How one network card that sent at 13 Gb/s instead of 109 slowed a four-node LLM server, and why the usual link checks missed it.">
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .note { max-width: 720px; margin: 0 auto; padding: 120px 1.5rem 80px; }
+        .note h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 0.75rem; text-wrap: balance; }
+        .note .meta { color: var(--text-secondary); margin-bottom: 2.5rem; }
+        .note h2 { font-size: 1.45rem; margin: 2.75rem 0 0.9rem; }
+        .note p, .note li { color: #cbd5e1; font-size: 1.08rem; line-height: 1.75; }
+        .note p { margin-bottom: 1.1rem; }
+        .note ul { list-style: disc; padding-left: 1.3rem; margin-bottom: 1.1rem; }
+        .note li { margin-bottom: 0.5rem; }
+        .note strong { color: var(--text-primary); }
+        .note a { color: #67e8f9; text-decoration: underline; text-underline-offset: 3px; }
+        .note code { font-size: 0.95em; color: var(--text-primary); overflow-wrap: anywhere; }
+        .note figure { margin: 2rem 0; }
+        .note figcaption { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-top: 0.9rem; }
+        .note .chart-title { color: var(--text-primary); font-weight: 600; margin-bottom: 0.9rem; }
+        .bar { display: grid; grid-template-columns: 4.6rem 1fr 3.6rem; gap: 0.75rem; align-items: center; margin-bottom: 0.45rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+        .bar i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: #64748b; }
+        .bar b { font-weight: 500; text-align: right; }
+        .bar.slow, .bar.slow b { color: var(--text-primary); font-weight: 700; }
+        .bar.slow i { background: #f59e0b; }
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        .note table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .note th, .note td { text-align: right; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border-color); color: #cbd5e1; }
+        .note th { color: var(--text-secondary); font-weight: 500; }
+        .note th:first-child, .note td:first-child { text-align: left; }
+        .note-nav { display: flex; gap: 1.5rem; color: var(--text-secondary); font-weight: 500; }
+        @media (max-width: 600px) { .note { padding-top: 100px; } .note h1 { font-size: 1.9rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">CJ.</a>
+            <div class="note-nav"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div>
+        </div>
+    </nav>
+
+    <main class="note">
+        <h1>Every link was up, and the model was still slow</h1>
+        <p class="meta">Chanwoong Jhon · December 2026 · Home lab</p>
+
+        <p>I run DeepSeek-V4.1-Flash at home on four small GPU machines. They are wired in a ring, and each one holds a quarter of the model. In December I moved to a new serving engine and it read prompts about 2.4 times slower than its authors reported for a similar ring.</p>
+        <p>The cause was one network card. It received data at 109 Gb/s and sent it at 13. The links were up, the addresses were right and every ping came back, so none of my usual checks noticed.</p>
+
+        <h2>The setup</h2>
+        <p>Three of the machines are ASUS GX10s and one is an NVIDIA DGX Spark. Each has the same GB10 chip. There is no switch: a cable runs from A to B, B to C, C to D and D back to A, and the machines exchange data over RDMA. The engine is the open-source <a href="https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-4x-DGX-Sparks">C++/CUDA engine from MiaAI-Lab</a>. I did not write it. I install it, run it, and depend on it every day, because my coding agents all share this one server.</p>
+        <p>The new engine expected the cables in a different order, so the night before the switch I swapped two cables on machine C and two on machine D. Both were powered on. That detail turned out to matter.</p>
+
+        <h2>One symptom that narrowed the search</h2>
+        <p>Reading a prompt was slow: about 3,500 tokens per second, against a reference of 8,500 to 9,200. Writing the answer was much closer to normal.</p>
+        <p>Those two phases use the network differently. While the engine reads a prompt, the machines pass large blocks of data around the ring. While it writes, they pass small ones. That left two groups of suspects: something that slowed the GPUs, or something that only hurt large transfers.</p>
+        <p>The GPU side came back clean. Memory bandwidth matched on all four machines. The core matrix routines ran at the expected speed. Removing the clock limit changed nothing. Updating the kernel and driver on two machines had helped by roughly 15 percent, which was not the missing factor.</p>
+        <p>The next test ran the ring without the model. A 64-byte exchange took a normal 7.9 microseconds. A 1 MiB exchange took 1,302 microseconds, against a reference of 201. The problem was in large transfers.</p>
+
+        <h2>Measuring each direction</h2>
+        <p>The last step was to measure the links in each direction with <code>ib_write_bw</code>.</p>
+        <figure>
+            <p class="chart-title">Write bandwidth by direction, Gb/s</p>
+            <div class="bar"><span>B → C</span><i style="width:100%"></i><b>109.3</b></div>
+            <div class="bar slow"><span>C → B</span><i style="width:12.1%"></i><b>13.3</b></div>
+            <div class="bar slow"><span>C → D</span><i style="width:12.1%"></i><b>13.3</b></div>
+            <div class="bar"><span>D → C</span><i style="width:99.9%"></i><b>109.2</b></div>
+            <figcaption>Both of machine C's cables, measured each way. Everything C sent was slow and everything it received was fine. The two cables on machine A measured 101 to 109. Each value is for one of the card's two PCIe connections.</figcaption>
+        </figure>
+        <p>In a ring, every block passes through every machine, so one slow sender sets the pace for all four.</p>
+        <p>The system log on C pointed back to the cable swap. When I unplugged the live cables, a hot-plug driver removed the network card and added it back, and the PCIe ports logged fatal errors. That driver only works on the NVIDIA-branded machine. D was recabled the same night, but it is an ASUS, its card was never reset, and it was fine. I can't say exactly what state the card was left in. I can say that C had not been rebooted since.</p>
+
+        <h2>The fix, and the mistake on the way</h2>
+        <p>The fix was a reboot. I wanted the operating system, drivers and firmware on all four machines to match, so I had the updates installed first. The full upgrade on C ran inside an SSH session. Partway through, it took down SSH and died with it. The new kernel was left without its boot image, and the machine stopped at a kernel panic.</p>
+        <p>I booted it from a rescue drive, and a repair script finished the upgrade and rebuilt the boot files. After that, the link between B and C measured 111.6 Gb/s both ways, and prompt reading recovered.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Tokens per second</th><th>Before</th><th>After</th></tr></thead>
+                <tbody>
+                    <tr><td>Reading an 18,700-token prompt</td><td>3,535</td><td>8,954</td></tr>
+                    <tr><td>Reading a 73,500-token prompt</td><td>3,650</td><td>9,710</td></tr>
+                    <tr><td>Writing the answer</td><td>66–76</td><td><span style="white-space:nowrap">80–83</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>These are spot checks with uncached prompts, not a repeated benchmark. The updates went onto all four machines in the same window, so the reboot is not the only thing that changed. The link going from 13 to 111 Gb/s is the direct evidence. The share of the speedup that came from the updates is unknown.</p>
+
+        <h2>What I do differently now</h2>
+        <ul>
+            <li><strong>Measure bandwidth in both directions.</strong> A ping shows that a path exists. It says nothing about how much the path can carry, or whether it is equally fast each way.</li>
+            <li><strong>Reboot a machine after recabling it live,</strong> then measure before starting the model.</li>
+            <li><strong>Ask which phase is slow.</strong> "The model is slow" had too many possible causes. "Reading is slow and writing is not" removed most of them.</li>
+            <li><strong>Never run a system upgrade inside the connection it can break.</strong> Upgrades now run as a detached job, and the boot files are checked before a restart.</li>
+        </ul>
+        <p>The monitoring tool I built for virtual desktops at work follows the same idea: a machine can answer a ping while its desktop service is unavailable. Reachable and working are different questions, and I try to measure the second one.</p>
+
+        <p>For how this cluster behaved under more users on an earlier engine, see the <a href="https://github.com/templeside/templeside.github.io#four-node-inference-benchmark">concurrency benchmark</a>.</p>
+    </main>
+</body>
+</html>
